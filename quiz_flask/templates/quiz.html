@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pergunta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Pergunta {{ numero + 1 }}</h2>
+    <p>{{ pergunta.pergunta }}</p>
+
+    <form method="post">
+        {% for opcao in pergunta.opcoes %}
+            <label>
+                <input type="radio" name="resposta" value="{{ opcao }}" required>
+                {{ opcao }}
+            </label><br>
+        {% endfor %}
+        <button type="submit">Responder</button>
+    </form>
+</body>
+</html>
