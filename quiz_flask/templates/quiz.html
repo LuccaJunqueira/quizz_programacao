@@ -3,20 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <title>Pergunta</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h2>Pergunta {{ numero + 1 }}</h2>
-    <p>{{ pergunta.pergunta }}</p>
+    <header>
+        <h1>Quiz de Lógica de Programação</h1>
+    </header>
+    <main>
+        <div class="container">
+            <h2>Pergunta {{ numero + 1 }}</h2>
+            <p>{{ pergunta.pergunta }}</p>
 
-    <form method="post">
-        {% for opcao in pergunta.opcoes %}
-            <label>
-                <input type="radio" name="resposta" value="{{ opcao }}" required>
-                {{ opcao }}
-            </label><br>
-        {% endfor %}
-        <button type="submit">Responder</button>
-    </form>
+            <form method="post">
+                {% for opcao in pergunta.opcoes %}
+                    <label>
+                        <input type="radio" name="resposta" value="{{ opcao }}" required>
+                        {{ opcao }}
+                    </label>
+                {% endfor %}
+                <button type="submit">Responder</button>
+            </form>
+        </div>
+    </main>
 </body>
 </html>
+

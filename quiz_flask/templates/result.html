@@ -3,16 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <title>Resultado</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    {% if correta %}
-        <p>✅ Resposta correta!</p>
-    {% else %}
-        <p>❌ Resposta incorreta.</p>
-    {% endif %}
+    <header>
+        <h1>Quiz de Lógica de Programação</h1>
+    </header>
+    <main>
+        <div class="container">
+            {% if correta %}
+                <p class="resultado-correto">✅ Resposta correta!</p>
+            {% else %}
+                <p class="resultado-incorreto">❌ Resposta incorreta.</p>
+            {% endif %}
 
-    <a href="{{ url_for('quiz', n=numero+1) }}">Próxima Pergunta</a><br>
-    <a href="{{ url_for('index') }}">Voltar ao início</a>
+            <a href="/quiz/{{numero+1}}">Próxima Pergunta</a><br>
+            <a href="/">Voltar ao início</a>
+        </div>
+    </main>
 </body>
 </html>
+

@@ -3,11 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Quiz de Lógica</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Bem-vindo ao Quiz!</h1>
-    <p>Teste seus conhecimentos em lógica de programação.</p>
-    <a href="{{ url_for('quiz', n=0) }}">Começar</a>
+    <header>
+        <h1>Quiz de Lógica de Programação</h1>
+    </header>
+    <main>
+        <div class="container">
+            <h2>Bem-vindo!</h2>
+            <p>Teste sesus conhecimentos em lógica de programação.</p>
+            <a href="/quiz/0">Começar</a>
+        </div>
+    </main>
 </body>
 </html>
